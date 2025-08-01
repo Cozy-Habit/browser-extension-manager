@@ -1,0 +1,166 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #0e215e;
+    --background-color-gradient: linear-gradient(
+      180deg,
+      rgba(5, 11, 31, 1) 0%,
+      rgba(0, 18, 79, 1) 100%
+    );
+    --text-color: #dbe0eb;
+    --text-color-alt: #050b1f;
+    --card-background-color-alt: #2f3549;
+    --card-background-color: #1f2535;
+    --card-outline: 1px solid #3b4359;
+    --primary: #e85f57;
+
+    --filter-background-active: var(--primary);
+    --filter-background-active-hover: #d54d46;
+    --filter-background-inactive: #2f394a;
+    --filter-background-inactive-hover: #384356;
+
+    --toggle-background-active: var(--primary);
+    --toggle-background-active-hover: #d54d46;
+    --toggle-background-inactive: #3b4453;
+    --toggle-background-inactive-hover: #465062;
+
+    --toggle-theme-background: #2f394a;
+    --toggle-theme-background-hover: #384356;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-color: #ebf3fc;
+    --background-color-gradient: linear-gradient(
+      180deg,
+      rgba(235, 243, 252, 1) 0%,
+      rgba(227, 250, 248, 1) 100%
+    );
+    --text-color: #050b1f;
+    --text-color-alt: #fafdff;
+    --card-background-color-alt: #f1f1f1;
+    --card-background-color: #fafdff;
+    --card-outline: 1px solid #e3ecf1;
+    --primary: #c3231c;
+
+    --filter-background-active: var(--primary);
+    --filter-background-active-hover: #d54d46;
+    --filter-background-inactive: #f5f5f5;
+    --filter-background-inactive-hover: #ebebeb;
+
+    --toggle-background-active: var(--primary);
+    --toggle-background-active-hover: #d54d46;
+    --toggle-background-inactive: #cdcdcd;
+    --toggle-background-inactive-hover: #dcdcdc;
+
+    --toggle-theme-background: #eff2f5;
+    --toggle-theme-background-hover: #fafdff;
+  }
+}
+
+html[data-theme='dark'] {
+  --background-color: #041346;
+  --background-color-gradient: linear-gradient(
+    180deg,
+    rgba(5, 11, 31, 1) 0%,
+    rgba(0, 18, 79, 1) 100%
+  );
+  --text-color: #dbe0eb;
+  --text-color-alt: #050b1f;
+  --card-background-color-alt: #2f3549;
+  --card-background-color: #1f2535;
+  --card-outline: 1px solid #3b4359;
+  --primary: #e85f57;
+
+  --filter-background-active: var(--primary);
+  --filter-background-active-hover: #d54d46;
+  --filter-background-inactive: #2f394a;
+  --filter-background-inactive-hover: #384356;
+
+  --toggle-background-active: var(--primary);
+  --toggle-background-active-hover: #d54d46;
+  --toggle-background-inactive: #3b4453;
+  --toggle-background-inactive-hover: #465062;
+
+  --toggle-theme-background: #2f394a;
+  --toggle-theme-background-hover: #384356;
+}
+
+html[data-theme='light'] {
+  --background-color: #ebf3fc;
+  --background-color-gradient: linear-gradient(
+    180deg,
+    rgba(235, 243, 252, 1) 0%,
+    rgba(227, 250, 248, 1) 100%
+  );
+  --text-color: #050b1f;
+  --text-color-alt: #eceff2;
+  --card-background-color-alt: #f1f1f1;
+  --card-background-color: #fafdff;
+  --card-outline: 1px solid #e3ecf1;
+  --primary: #c3231c;
+
+  --filter-background-active: var(--primary);
+  --filter-background-active-hover: #d54d46;
+  --filter-background-inactive: #f8f8f8;
+  --filter-background-inactive-hover: #f1f1f1;
+
+  --toggle-background-active: var(--primary);
+  --toggle-background-active-hover: #d54d46;
+  --toggle-background-inactive: #cdcdcd;
+  --toggle-background-inactive-hover: #dcdcdc;
+
+  --toggle-theme-background: #eff2f5;
+  --toggle-theme-background-hover: #e7eaed;
+}
+
+:root {
+  --spacing-xxs: 0.25rem;
+  --spacing-xs: 0.625rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 2rem;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 2rem;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--background-color-gradient);
+  color: var(--text-color);
+  font-family: 'Noto Sans', sans-serif;
+}
+
+body .light {
+  color-scheme: light;
+}
+
+body .dark {
+  color-scheme: dark;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+p {
+  font-size: 0.9rem;
+  font-weight: 300;
+}
