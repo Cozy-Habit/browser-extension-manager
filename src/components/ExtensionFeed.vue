@@ -1,48 +1,48 @@
 <script setup>
 import { useFilter } from '@utils'
-import { ref, watch, watchEffect } from 'vue'
+import { computed, ref } from 'vue'
 import data from '../assets/data.json'
 import Extension from './Extension.vue'
 
 const extensionData = ref(data)
 
-const filteredData = ref(extensionData.value)
-
 const { filterList } = useFilter()
 
 const handleRemove = (extension) => {
-  extensionData = extensionData.filter((ext) => ext !== extension)
+  extensionData = extensionData.value.filter((ext) => ext !== extension)
   filteredData.value = extensionData
 }
 
-// const handleChecked = (ext) => {
-//   ext.isActive = true
-//   checkedExtensions.push(ext)
-// }
+const handleChecked = (extension) => {
+  extensionData.value = filteredData.value.map((ext) => {
+    if (ext.id === extension.id) ext.isActive = true
+  })
 
-// const handleUnchecked = (ext) => {
-//   ext.isActive = false
-//   uncheckedExtensions.push(ext)
-// }
-
-watchEffect(() => {
-  if (filterList.All) {
-    filteredData.value = extensionData.value
-  } else if (filterList.Active) {
-    filteredData.value = extensionData.value.filter((ext) => ext.isActive).slice(0)
-  } else if (filterList.Inactive) {
-    filteredData.value = extensionData.value.filter((ext) => !ext.isActive).slice(0)
-  }
+  filteredData.value = extensionData.value
 
   console.log(filteredData.value)
+}
+
+const handleUnchecked = (ext) => {
+  ext.isActive = false
+}
+
+const filteredData = computed(() => {
+  if (filterList.All) {
+    return extensionData.value
+  } else if (filterList.Active) {
+    return extensionData.value.filter((ext) => ext.isActive)
+  } else if (filterList.Inactive) {
+    return extensionData.value.filter((ext) => !ext.isActive)
+  }
 })
 </script>
 
 <template>
   <div :class="[$style.extensionFeed]" v-if="filteredData.length > 0">
     <Extension
-      v-for="(extension, index) in filteredData"
-      v-bind:key="index"
+      v-for="extension in filteredData"
+      :key="extension.id"
       :description="extension.description"
       :name="extension.name"
       :img-src="extension.logo"

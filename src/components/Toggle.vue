@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, ref, watch } from 'vue'
+import { defineProps, ref } from 'vue'
 const props = defineProps({
   isActive: {
     type: Boolean,
@@ -7,19 +7,14 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['onChecked'])
+const emit = defineEmits(['onChecked', 'onUnchecked'])
 
 const isActiveRef = ref(props.isActive)
 
 const handleChange = () => {
-  if (props.isActive) emit('onChecked')
+  if (isActiveRef.value) emit('onChecked')
+  else emit('onUnchecked')
 }
-
-watch(
-  () => props.isActive, //watchen den Boolean
-  (newVal) => console.log(newVal),
-  { immediate: true },
-)
 </script>
 
 <template>

@@ -31,11 +31,6 @@ const prop = defineProps({
     require: true,
   },
 })
-
-watch(
-  () => prop.isActive,
-  (newVal) => console.log(newVal),
-)
 </script>
 
 <template>
