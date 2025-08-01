@@ -1,8 +1,8 @@
 <script setup>
-import { defineProps } from 'vue'
+import { defineProps, watch } from 'vue'
 import Toggle from './Toggle.vue'
 
-defineProps({
+const prop = defineProps({
   name: {
     required: true,
     type: String,
@@ -31,6 +31,11 @@ defineProps({
     require: true,
   },
 })
+
+watch(
+  () => prop.isActive,
+  (newVal) => console.log(newVal),
+)
 </script>
 
 <template>
@@ -44,7 +49,7 @@ defineProps({
     </div>
     <div :class="[$style.extension__actions]">
       <button :class="[$style.extension__removeButton]" @click="onRemove">Remove</button>
-      <Toggle @checked="onChecked" @unchecked="onUnchecked" />
+      <Toggle @on-checked="onChecked" :is-active="isActive" />
     </div>
   </div>
 </template>

@@ -1,29 +1,35 @@
 <script setup>
-import { defineProps, watchEffect } from 'vue'
-const { onChecked, onUnchecked, isActive } = defineProps({
+import { defineProps, ref, watch } from 'vue'
+const props = defineProps({
   isActive: {
     type: Boolean,
     default: false,
   },
-  onChecked: {
-    type: Function,
-    require: true,
-  },
-  onUnchecked: {
-    type: Function,
-    require: true,
-  },
 })
 
-watchEffect(() => {
-  //   if (isActive) onChecked()
-  //   else onUnchecked()
-})
+const emit = defineEmits(['onChecked'])
+
+const isActiveRef = ref(props.isActive)
+
+const handleChange = () => {
+  if (props.isActive) emit('onChecked')
+}
+
+watch(
+  () => props.isActive, //watchen den Boolean
+  (newVal) => console.log(newVal),
+  { immediate: true },
+)
 </script>
 
 <template>
   <label :class="$style.toggle">
-    <input type="checkbox" :checked="isActive" :class="$style.toggle__input" />
+    <input
+      type="checkbox"
+      :onchange="handleChange"
+      v-model="isActiveRef"
+      :class="$style.toggle__input"
+    />
     <span :class="$style.toggle__slider"></span>
   </label>
 </template>

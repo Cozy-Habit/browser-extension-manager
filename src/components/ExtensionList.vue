@@ -1,17 +1,10 @@
 <script setup>
-import { reactive } from 'vue'
+import { useFilter } from '@utils'
+import { watch } from 'vue'
 import ExtensionFeed from './ExtensionFeed.vue'
 import Filter from './Filter.vue'
 
-const filterList = reactive({
-  All: true,
-  Active: false,
-  Inactive: false,
-})
-
-const disableFilter = () => {
-  Object.entries(filterList).map((entry) => (filterList[entry[0]] = false))
-}
+const { disableFilter, filterList } = useFilter()
 
 const handleClick = (index) => {
   disableFilter()
