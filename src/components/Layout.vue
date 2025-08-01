@@ -11,14 +11,12 @@ import { Header } from '@components'
 </template>
 <style lang="scss" module>
 .layout {
-  display: grid;
-  grid-template-columns: minmax(1rem, 7%) auto minmax(1rem, 7%);
-
-  row-gap: 1rem;
+  margin: auto;
+  max-width: 1200px;
+  padding-inline: 1rem;
 }
 
 .main {
-  grid-column: 2;
   margin-bottom: var(--spacing-xl);
 }
 </style>

@@ -34,7 +34,7 @@
     --background-color-gradient: linear-gradient(
       180deg,
       rgba(235, 243, 252, 1) 0%,
-      rgba(227, 250, 248, 1) 100%
+      rgb(233, 245, 249) 100%
     );
     --text-color: #050b1f;
     --text-color-alt: #fafdff;
@@ -91,7 +91,7 @@ html[data-theme='light'] {
   --background-color-gradient: linear-gradient(
     180deg,
     rgba(235, 243, 252, 1) 0%,
-    rgba(227, 250, 248, 1) 100%
+    rgb(233, 245, 249) 100%
   );
   --text-color: #050b1f;
   --text-color-alt: #eceff2;
