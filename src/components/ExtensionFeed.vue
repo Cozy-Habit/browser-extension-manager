@@ -8,25 +8,6 @@ const extensionData = ref(data)
 
 const { filterList } = useFilter()
 
-const handleRemove = (extension) => {
-  extensionData = extensionData.value.filter((ext) => ext !== extension)
-  filteredData.value = extensionData
-}
-
-const handleChecked = (extension) => {
-  extensionData.value = filteredData.value.map((ext) => {
-    if (ext.id === extension.id) ext.isActive = true
-  })
-
-  filteredData.value = extensionData.value
-
-  console.log(filteredData.value)
-}
-
-const handleUnchecked = (ext) => {
-  ext.isActive = false
-}
-
 const filteredData = computed(() => {
   if (filterList.All) {
     return extensionData.value
@@ -36,6 +17,20 @@ const filteredData = computed(() => {
     return extensionData.value.filter((ext) => !ext.isActive)
   }
 })
+
+const handleRemove = (extension) => {
+  extensionData.value = extensionData.value.filter((ext) => ext !== extension)
+}
+
+const handleChecked = (extension) => {
+  const ext = extensionData.value.find((e) => e.id === extension.id)
+  if (ext) ext.isActive = true
+}
+
+const handleUnchecked = (extension) => {
+  const ext = extensionData.value.find((e) => e.id === extension.id)
+  if (ext) ext.isActive = false
+}
 </script>
 
 <template>

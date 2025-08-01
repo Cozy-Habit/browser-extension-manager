@@ -1,20 +1,25 @@
 <script setup>
-import { defineProps, ref } from 'vue'
+import { defineProps, ref, watch } from 'vue'
 const props = defineProps({
-  isActive: {
+  //props sind readonly
+  modelValue: {
     type: Boolean,
     default: false,
   },
 })
 
-const emit = defineEmits(['onChecked', 'onUnchecked'])
+const emit = defineEmits(['onChecked', 'onUnchecked', 'update:modelValue'])
 
-const isActiveRef = ref(props.isActive)
+const isActiveRef = ref(props.modelValue)
 
 const handleChange = () => {
   if (isActiveRef.value) emit('onChecked')
   else emit('onUnchecked')
 }
+
+watch(isActiveRef, (newVal) => {
+  emit('update:modelValue', newVal)
+})
 </script>
 
 <template>

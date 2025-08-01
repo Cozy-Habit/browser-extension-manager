@@ -1,8 +1,8 @@
 <script setup>
-import { defineProps, watch } from 'vue'
+import { defineProps, ref, watch } from 'vue'
 import Toggle from './Toggle.vue'
 
-const prop = defineProps({
+const props = defineProps({
   name: {
     required: true,
     type: String,
@@ -24,12 +24,21 @@ const prop = defineProps({
   },
   onChecked: {
     type: Function,
-    require: true,
+    required: true,
   },
   onUnchecked: {
     type: Function,
-    require: true,
+    required: true,
   },
+})
+
+const isActiveRef = ref(props.isActive)
+
+const emit = defineEmits(['update:modelValue'])
+
+watch(isActiveRef, (newVal) => {
+  if (newVal) props.onChecked()
+  else props.onUnchecked()
 })
 </script>
 
@@ -44,7 +53,7 @@ const prop = defineProps({
     </div>
     <div :class="[$style.extension__actions]">
       <button :class="[$style.extension__removeButton]" @click="onRemove">Remove</button>
-      <Toggle @on-checked="onChecked" :is-active="isActive" />
+      <Toggle v-model="isActiveRef" />
     </div>
   </div>
 </template>
